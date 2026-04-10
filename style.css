@@ -1,0 +1,218 @@
+:root {
+    /* Professional Deep Slate Theme */
+    --text-primary: #f8fafc;
+    /* Slate 50 */
+    --text-secondary: #94a3b8;
+    /* Slate 400 */
+
+    --bg-color: #0f172a;
+    /* Slate 900 */
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    /* Slate 800 with opacity */
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+    --btn-bg: rgba(255, 255, 255, 0.03);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+
+    /* Decent Accent Color: Professional Blue */
+    --accent-color: #3b82f6;
+    /* Blue 500 */
+    --accent-hover: #2563eb;
+    /* Blue 600 */
+}
+
+[data-theme="light"] {
+    --text-primary: #1e293b;
+    /* Slate 800 */
+    --text-secondary: #64748b;
+    /* Slate 500 */
+
+    --bg-color: #f1f5f9;
+    /* Slate 100 */
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --glass-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+
+    --btn-bg: #ffffff;
+    --btn-hover: #f8fafc;
+
+    --accent-color: #2563eb;
+    /* Blue 600 */
+    --accent-hover: #1d4ed8;
+    /* Blue 700 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    transition: background 0.3s ease, color 0.1s ease;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    /* Subtle gradient for depth, but not fancy */
+    background-image: linear-gradient(to bottom right, var(--bg-color), #1e293b);
+}
+
+/* Hide the fancy blobs */
+.background-shapes {
+    display: none;
+}
+
+.container {
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.calculator {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 32px;
+    width: 360px;
+    box-shadow: var(--glass-shadow);
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    /* Top right */
+    margin-bottom: 20px;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--text-primary);
+    background: var(--btn-hover);
+}
+
+.display-container {
+    margin-bottom: 24px;
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 10px;
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    min-height: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 3.2rem;
+    font-weight: 300;
+    /* Cleaner thin font */
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.btn {
+    appearance: none;
+    border: 1px solid var(--glass-border);
+    outline: none;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    height: 64px;
+    /* Fixed height for consistency */
+    border-radius: 12px;
+    /* Slightly rounded squares */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+/* Clean Hover Effect */
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-operator {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.btn-equals {
+    grid-column: span 1;
+    background: var(--accent-color);
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-equals:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.btn-action {
+    color: #ef4444;
+    /* Clean Red */
+    font-weight: 500;
+}
+
+/* Animations */
+.pulse {
+    animation: textPulse 0.1s ease-out;
+}
+
+@keyframes textPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
